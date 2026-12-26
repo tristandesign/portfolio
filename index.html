@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Portfolio of Tristan: Bachelor of Design (AUT, December 2026) with majors in Interaction Design (UI/UX) and VFX, presented as a mid-2000s Mac OS X desktop."
+    />
+    <title>Tristan – Portfolio</title>
+
+    <!-- Victor Mono. Offline, it falls back to the system monospace font. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Victor+Mono:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Icon sprite (line icons, drawn in currentColor) -->
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-chev-left" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M15 6l-6 6 6 6" />
+      </symbol>
+      <symbol id="i-clock" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+      </symbol>
+      <symbol id="i-share" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+      </symbol>
+      <symbol id="i-desktop" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M3 5h18v11H3zM8 20h8M12 16v4" />
+      </symbol>
+      <symbol id="i-folder-open" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M4 20h13a2 2 0 0 0 2-1.5l2-7.5H7.5a2 2 0 0 0-1.9 1.4L4 20zM4 20V6a2 2 0 0 1 2-2h3.5l2 2H18a1 1 0 0 1 1 1v3" />
+      </symbol>
+      <symbol id="i-file" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M6 3h8l5 5v13H6zM14 3v5h5" />
+      </symbol>
+      <symbol id="i-grid" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+      </symbol>
+      <symbol id="i-list" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" />
+      </symbol>
+      <symbol id="i-chev-down" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" />
+      </symbol>
+      <symbol id="i-chev-right" class="icon-sprite" viewBox="0 0 24 24">
+        <path d="M9 6l6 6-6 6" />
+      </symbol>
+      <symbol id="fill-folder" class="icon-sprite" viewBox="0 0 122 100">
+        <path d="M4 0h32l8 10H0V4a4 4 0 0 1 4-4z" fill="#c4c4c4" />
+        <path d="M0 10h122v84a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#d9d9d9" />
+      </symbol>
+      <symbol id="fill-doc" class="icon-sprite" viewBox="0 0 100 133">
+        <path d="M8 0h56l36 36v89a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#d9d9d9" />
+        <path d="M64 0v28a8 8 0 0 0 8 8h28z" fill="#b5b5b5" />
+        <path d="M24 98h52M24 114h52" stroke="#a3a3a3" stroke-width="5" stroke-linecap="round" />
+      </symbol>
+    </svg>
+
+    <!-- Menu bar: clock only -->
+    <header id="menubar">
+      <!-- Display, battery and search are placeholders for now. -->
+      <img class="mb-icon mb-display" src="icons/topbar_display.png" alt="" data-width="15" data-height="12.75" />
+      <img class="mb-icon mb-battery" src="icons/topbar_battery.png" alt="" data-width="27" data-height="12" />
+      <img class="mb-icon mb-search" src="icons/topbar_search.png" alt="" data-width="13.5" data-height="13.5" />
+      <button class="mb-btn" id="theme" type="button" aria-label="Switch to light mode" aria-pressed="false">
+        <img class="mb-icon" src="icons/topbar_contrast.png" alt="" style="--w: 13; --h: 13" />
+      </button>
+      <span id="clk"></span>
+    </header>
+
+    <!-- Desktop: icons are injected by app.js -->
+    <main id="desk">
+      <div class="icons" id="icons"></div>
+    </main>
+
+    <!-- Dock: also injected by app.js -->
+    <div id="dockwrap">
+      <nav id="dock" aria-label="Portfolio navigation"></nav>
+    </div>
+
+    <div id="gridlines" aria-hidden="true"></div>
+
+    <!-- Boot screen: lines are typed in by app.js -->
+    <div id="boot" role="status" aria-label="Loading portfolio"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

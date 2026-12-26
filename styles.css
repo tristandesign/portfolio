@@ -1,0 +1,1506 @@
+/* ==========================================================
+   Design tokens
+   Palette: #FFFFFF, #000000, #0201E8
+   Grid (desktop): 12 columns, stretch, margin 50, gutter 20
+   ========================================================== */
+:root {
+  /* Constants */
+  --white: #fff;
+  --black: #000;
+  --blue: #0201e8;
+
+  /* Theme: dark (default). The light theme below overrides these. */
+  --bg: #000;
+  --fg: #fff;
+  --fg-soft: #dcdcdc;
+  --fg-dim: #8a8a8a;
+  --fg-faint: #5c5c5c;
+  --line: #333;
+  --line-soft: #262626;
+  --line-strong: #444;
+  --line-win: #4a4a4a;
+  --line-win-back: #2a2a2a;
+  --surface: #121212;
+  --surface-hi: #333;
+  --surface-btn: #222;
+  --panel: #1e1e1e;
+  --media: #111;
+  --scroll: #555;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --wall: url("images/background.png") no-repeat center center / cover;
+  --dock-bg: rgba(10, 10, 10, 0.6);
+  --dock-line: #2e2e2e;
+  --icon-filter: none;
+  --dock-hover: brightness(1.15);
+  color-scheme: dark;
+
+  --margin: 50px;
+  --gutter: 20px;
+
+  /* Content page spacing */
+  --sp-12: 12px; /* label to content */
+  --sp-14: 14px; /* gaps between tool chips */
+  --sp-20: 20px; /* tools label to its chips */
+  --sp-24: 24px; /* between blocks, column gutter */
+  --sp-50: 50px; /* page margins */
+  --sp-60: 60px; /* between major blocks */
+  --col: calc((100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12);
+
+  --font:
+    "Victor Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+/* Light theme: switched with the contrast icon in the top bar. */
+:root[data-theme="light"] {
+  --bg: #fff;
+  --fg: #000;
+  --fg-soft: #222;
+  --fg-dim: #666;
+  --fg-faint: #999;
+  --line: #d4d4d4;
+  --line-soft: #e4e4e4;
+  --line-strong: #bdbdbd;
+  --line-win: #9a9a9a;
+  --line-win-back: #d0d0d0;
+  --surface: #f2f2f2;
+  --surface-hi: #e2e2e2;
+  --surface-btn: #eee;
+  --panel: #f3f3f3;
+  --media: #eee;
+  --scroll: #bbb;
+  --shadow: rgba(0, 0, 0, 0.18);
+  --wall: linear-gradient(to top right, #d1d1d8e5, #f4f4f7 55%, #fff);
+  --dock-bg: rgba(255, 255, 255, 0.6);
+  --dock-line: #c8c8c8;
+  --icon-filter: invert(1);
+  --dock-hover: brightness(0.75);
+  color-scheme: light;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --margin: 16px;
+    --gutter: 12px;
+    --sp-33: 16px;
+    --sp-50: 24px;
+    --sp-60: 40px;
+  }
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  font: 400 13px/1.5 var(--font);
+  color: var(--fg);
+  background: var(--wall);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.ic {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Figma-style column overlay. Toggle with View in the menu bar or G. */
+#gridlines {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: none;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--gutter);
+  padding: 0 var(--margin);
+  pointer-events: none;
+}
+
+/* Icon sprite positioning */
+.icon-sprite {
+  position: absolute;
+}
+
+/* Topbar icons with data attribute sizing */
+.mb-icon {
+  display: block;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  filter: var(--icon-filter);
+}
+
+.mb-display { --w: 15; --h: 12.75; }
+.mb-battery { --w: 27; --h: 12; }
+.mb-search { --w: 13.5; --h: 13.5; }
+
+#gridlines.on {
+  display: grid;
+}
+
+#gridlines i {
+  background: rgba(255, 0, 0, 0.1);
+}
+
+/* ==========================================================
+   Boot screen (plays once, then reveals the desktop)
+   ========================================================== */
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  padding: 56px var(--margin) 0;
+  overflow: hidden;
+  font: 400 15px/1.35 var(--font);
+  color: var(--white);
+  background: var(--black);
+  cursor: default;
+  transition: opacity 0.5s;
+}
+
+#boot.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#boot .line {
+  min-height: 1.35em;
+  white-space: pre-wrap;
+}
+
+#boot .hl {
+  color: var(--blue);
+}
+
+#boot .dash {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#boot .note {
+  padding-left: 10ch;
+}
+
+#boot .cur {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================
+   Menu bar
+   ========================================================== */
+#menubar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  height: 36px;
+  padding: env(safe-area-inset-top, 0) 22px 0 8px;
+  font-size: 14px;
+  color: var(--fg-soft);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.mb-btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+
+
+/* ==========================================================
+   Desktop and icons
+   ========================================================== */
+#desk {
+  position: fixed;
+  inset: 36px 0 0;
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+/* Icons sit on the grid margins: left column and right column. */
+/* Icons sit in one column on the left grid margin. The picture is centred in
+   its item, so the icon's left edge lines up with the margin. */
+.icons {
+  position: absolute;
+  top: 40px;
+  left: calc(var(--margin) - 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 49px;
+}
+
+.ico {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 94px;
+  padding: 12px 8px 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--fg-soft);
+  cursor: default;
+  border-radius: 8px;
+}
+
+.ico:hover,
+.ico.sel {
+  background: var(--surface);
+}
+
+.ico-img {
+  display: block;
+  filter: var(--icon-filter);
+  width: calc(var(--w) * var(--s, 1) * 1px);
+  height: calc(var(--h) * var(--s, 1) * 1px);
+  /* every icon takes the same 64px of height, so the rows stay evenly spaced */
+  margin: calc((64 - var(--h)) * var(--s, 1) * 0.5px) 0;
+}
+
+.ico span {
+  padding: 0 4px;
+  white-space: nowrap;
+  border-radius: 3px;
+}
+
+.ico:hover span {
+  background: var(--surface-hi);
+}
+
+.ico.sel span {
+  color: var(--white);
+  background: var(--blue);
+}
+
+/* ==========================================================
+   Windows
+   ========================================================== */
+.win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 260px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line-win);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.win.back {
+  border-color: var(--line-win-back);
+}
+
+.win.back .tt {
+  opacity: 0.5;
+}
+
+.tb {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px 0 20px;
+  cursor: grab;
+  border-bottom: 1px solid var(--line);
+  touch-action: none;
+}
+
+.tb:active {
+  cursor: grabbing;
+}
+
+.tt {
+  flex: 1;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--fg-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win.untitled .tt {
+  visibility: hidden;
+}
+
+/* Settings window titlebar */
+.win.settings .tb {
+  padding-left: 20px;
+}
+
+.ctl {
+  display: flex;
+  gap: 8px;
+}
+
+.ctl button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--fg);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+}
+
+.ctl button:hover {
+  background: var(--surface-btn);
+}
+
+.ctl .close:hover {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.ctl svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  container-type: inline-size;
+}
+
+/* Window headings (Settings) */
+h2 {
+  margin-bottom: 4px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+/* Notepad: a blank mock text editor */
+.np-pane {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.np-text {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  font: inherit;
+  line-height: inherit;
+  color: inherit;
+  resize: none;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  scrollbar-color: var(--scroll) transparent;
+  scrollbar-width: thin;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.ex-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ex-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 128px;
+  padding: 12px 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  cursor: default;
+  border-radius: 8px;
+}
+
+.ex-item:hover {
+  background: var(--surface);
+}
+
+.ex-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 66px;
+}
+
+.ex-icon .fi {
+  width: 80px;
+  height: 66px;
+  filter: var(--icon-filter);
+}
+
+.ex-icon .fi.doc {
+  width: 48px;
+  height: 64px;
+}
+
+.ex-thumb {
+  display: block;
+  width: 82px;
+  height: 46px;
+  object-fit: cover;
+  background: var(--media);
+  border-radius: 2px;
+}
+
+.ex-thumb-missing {
+  border: 1px dashed var(--line-strong);
+}
+
+.ex-label {
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.ex-item:hover .ex-label {
+  background: var(--surface-hi);
+}
+
+.ex-empty {
+  color: var(--fg-dim);
+}
+
+/* ==========================================================
+   Explorer (the Portfolio window)
+   ========================================================== */
+.win.explorer .tb {
+  gap: 16px;
+  height: 54px;
+  padding: 0 16px 0 30px;
+}
+
+.ex-bar {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+}
+
+.ex-pill {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 6px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.ex-nav,
+.ex-view {
+  flex: none;
+  gap: 2px;
+}
+
+.ex-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--line-strong);
+}
+
+.ex-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  color: var(--fg);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+}
+
+.ex-btn .ic {
+  width: 14px;
+  height: 14px;
+}
+
+.ex-btn:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+.ex-btn:not(:disabled):hover,
+.ex-btn[aria-pressed="true"] {
+  background: var(--surface-hi);
+}
+
+.ex-address {
+  flex: 1 1 auto;
+  gap: 6px;
+  min-width: 0;
+  max-width: 460px;
+  padding: 0 12px;
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.ex-address .ic {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.ex-crumb {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+
+.ex-crumb:hover {
+  background: var(--surface-hi);
+}
+
+.ex-root .ic {
+  width: 15px;
+  height: 15px;
+}
+
+.ex-here {
+  padding: 2px 4px;
+}
+
+.ex-side {
+  flex: none;
+  width: 195px;
+  padding: 22px 16px 16px 30px;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+
+.ex-side h6 {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--fg-faint);
+}
+
+.ex-side h6:not(:first-child) {
+  margin-top: 34px;
+}
+
+.ex-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  height: 27px;
+  padding: 0 8px 0 15px;
+  margin-bottom: 11px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.ex-nav-item .ic {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.ex-nav-item[aria-disabled="true"] {
+  cursor: default;
+}
+
+.ex-nav-item:not(.on):hover {
+  background: var(--surface);
+}
+
+.ex-nav-item.on {
+  color: var(--white);
+  background: var(--blue);
+}
+
+.ex-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--sp-50);
+  overflow: auto;
+  scrollbar-color: var(--scroll) transparent;
+  scrollbar-width: thin;
+}
+
+.ex-main.list {
+  padding: var(--sp-24);
+}
+
+.ex-list {
+  display: grid;
+}
+
+.ex-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: default;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ex-row:hover {
+  background: var(--surface);
+}
+
+.ex-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 28px;
+}
+
+.ex-ico .fi {
+  width: 28px;
+  height: 23px;
+  filter: var(--icon-filter);
+}
+
+.ex-ico .fi.doc {
+  width: 17px;
+  height: 22px;
+}
+
+.ex-ico .ex-thumb {
+  width: 40px;
+  height: 23px;
+}
+
+.ex-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ex-kind {
+  flex: none;
+  font-size: 12px;
+  color: var(--fg-dim);
+}
+
+/* ==========================================================
+   Content pages (project frames). Scroll vertically.
+   Spacing: 50 page margin, 60 between major blocks, 24 between
+   elements, 14 between chips, 12 from a label to its content.
+   ========================================================== */
+.pg-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-color: var(--scroll) transparent;
+  scrollbar-width: thin;
+}
+
+.pg {
+  padding: var(--sp-50) var(--sp-50) calc(var(--sp-50) + var(--sp-60));
+}
+
+.pg-section {
+  display: grid;
+  gap: var(--sp-24);
+  justify-items: start;
+}
+
+.pg-section > :not(.pg-label) {
+  justify-self: stretch;
+}
+
+.pg-section > .pg-label + * {
+  margin-top: calc(var(--sp-12) - var(--sp-24));
+}
+
+.pg-section > .pg-logos {
+  margin-top: calc(var(--sp-60) - var(--sp-24));
+}
+
+.pg-rule {
+  height: 0;
+  margin: var(--sp-60) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.pg-label {
+  display: inline-block;
+  padding: 5px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--white);
+  text-transform: uppercase;
+  background: var(--blue);
+}
+
+.pg-title {
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.pg-title.as-typed {
+  text-transform: none;
+}
+
+.pg-text p {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.pg-section > .pg-links {
+  margin-top: calc(var(--sp-60) - var(--sp-24));
+}
+
+.pg-links {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-link {
+  font-style: italic;
+  text-decoration: underline;
+  text-transform: uppercase;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pg-link:hover {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.pg-text.narrow {
+  max-width: 84ch;
+}
+
+.pg-text.dim {
+  color: var(--fg-dim);
+}
+
+.pg-text p + p {
+  margin-top: 1.5em;
+}
+
+.pg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  column-gap: var(--sp-24);
+}
+
+.pg-side {
+  display: grid;
+  gap: var(--sp-20);
+  align-content: start;
+  justify-items: start;
+  padding-left: var(--sp-24);
+  border-left: 1px solid var(--line);
+}
+
+.pg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-14);
+  padding: 0;
+  list-style: none;
+}
+
+.pg-chips li {
+  padding: 5px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--fg-soft);
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.pg-cols {
+  display: grid;
+  grid-template-columns: var(--cols, 1fr);
+  column-gap: var(--sp-24);
+}
+
+.pg-col {
+  display: grid;
+  gap: var(--sp-24);
+  align-content: start;
+  min-width: 0;
+}
+
+.pg-col.center {
+  align-content: center;
+}
+
+.pg-vrule {
+  background: var(--surface-hi);
+}
+
+.pg-images {
+  display: grid;
+  gap: var(--sp-24);
+}
+
+.pg-images.row {
+  grid-template-columns: var(--grid, repeat(var(--n, 2), minmax(0, 1fr)));
+}
+
+.pg-images.stack {
+  gap: var(--sp-14);
+}
+
+.pg-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: var(--black);
+}
+
+.pg-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.pg-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-24) var(--sp-60);
+}
+
+.pg-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 56px;
+}
+
+.pg-missing {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 12px;
+  font-size: 11px;
+  color: var(--fg-dim);
+  text-align: center;
+  overflow-wrap: anywhere;
+  border: 1px dashed var(--line-strong);
+}
+
+.pg-missing.pg-img,
+.pg-missing.pg-video {
+  min-height: 120px;
+}
+
+.pg-missing.pg-logo {
+  width: 140px;
+}
+
+/* ==========================================================
+   Image Viewer
+   ========================================================== */
+.win.viewer .tt {
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.iv {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.iv-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.iv-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.iv-img {
+  position: absolute;
+  inset: var(--sp-50);
+  width: calc(100% - 2 * var(--sp-50));
+  height: calc(100% - 2 * var(--sp-50));
+  object-fit: contain;
+}
+
+.iv-info {
+  flex: 0 0 max(240px, 20%);
+  padding: var(--sp-50) 16px 0;
+  overflow: auto;
+  background: var(--panel);
+}
+
+.iv-name {
+  padding: 10px 14px;
+  overflow: hidden;
+  font-size: 13px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--surface-hi);
+  border-radius: 10px;
+}
+
+.iv-meta {
+  margin-top: var(--sp-24);
+}
+
+.iv-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 12px;
+  white-space: nowrap;
+  border-top: 1px solid var(--line);
+}
+
+.iv-meta div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.iv-meta dd {
+  color: var(--fg-dim);
+  text-align: right;
+}
+
+.iv-nav {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+.iv-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+  margin: 4px 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--fg);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+}
+
+.iv-step:hover {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.iv-step svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+/* Narrow windows: stack the inner columns */
+@container (max-width: 560px) {
+  .iv-main {
+    flex-direction: column;
+  }
+
+  .iv-stage {
+    flex: 1 1 200px;
+  }
+
+  .iv-img {
+    inset: var(--sp-24);
+    width: calc(100% - 2 * var(--sp-24));
+    height: calc(100% - 2 * var(--sp-24));
+  }
+
+  .iv-info {
+    flex: none;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .iv-meta {
+    display: none;
+  }
+
+  .pg-cols {
+    grid-template-columns: 1fr;
+    row-gap: var(--sp-24);
+  }
+
+  .pg-vrule {
+    display: none;
+  }
+
+  .pg-images.row {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-split {
+    grid-template-columns: 1fr;
+    row-gap: var(--sp-24);
+  }
+
+  .pg-side {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ==========================================================
+   Dock
+   ========================================================== */
+#dockwrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  z-index: 8000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  height: 70px;
+  padding: 0 19px 17px;
+  pointer-events: auto;
+  background: var(--dock-bg);
+  border: 1px solid var(--dock-line);
+  border-radius: 26px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.di {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition:
+    width 0.08s,
+    height 0.08s;
+}
+
+.di[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* The icon files include their own rounded tile, and look the same in both
+   themes. */
+.di img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: filter 0.15s;
+}
+
+.di:hover img,
+.di:focus-visible img {
+  filter: var(--dock-hover);
+}
+
+.di::after {
+  content: attr(data-n);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 2px 10px;
+  font-size: 11px;
+  color: var(--bg);
+  white-space: nowrap;
+  background: var(--fg);
+  border-radius: 5px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.di:hover::after,
+.di:focus-visible::after {
+  opacity: 1;
+}
+
+/* Running-application indicator */
+.di.run::before {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  background: var(--fg);
+  border-radius: 50%;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-22px);
+  }
+  70% {
+    transform: translateY(-8px);
+  }
+}
+
+.di.bounce {
+  animation: bounce 0.6s 2;
+}
+
+/* ==========================================================
+   Small screens: full-width windows, compact dock
+   ========================================================== */
+@media (max-width: 700px) {
+  .ex-view {
+    display: none;
+  }
+
+  .ex-side {
+    display: none;
+  }
+
+  .ex-main {
+    padding: var(--sp-24);
+  }
+
+  .win.explorer .tb {
+    gap: 8px;
+    padding: 0 10px 0 12px;
+  }
+
+  .win {
+    top: 46px !important;
+    left: var(--margin) !important;
+    width: calc(100% - 2 * var(--margin)) !important;
+    height: calc(100% - 140px) !important;
+  }
+
+  .np-text {
+    padding: 16px;
+  }
+
+  .icons {
+    top: 16px;
+    gap: 20px;
+  }
+
+  .ico {
+    --s: 0.75;
+    width: 80px;
+    font-size: 11px;
+  }
+
+  #dock {
+    gap: 9px;
+    height: 56px;
+    padding: 0 12.6px 10.8px;
+    border-radius: 18px;
+  }
+
+  .di {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .di.bounce {
+    animation: none;
+  }
+
+  .di {
+    transition: none;
+  }
+}
+
+.cat {
+  padding: var(--sp-50);
+  font: inherit;
+  line-height: 1.25;
+  white-space: pre;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ==========================================================
+   Settings window
+   ========================================================== */
+.settings {
+  width: 100%;
+  padding: var(--sp-24) 20px;
+}
+
+.settings h2 {
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.settings-label {
+  font-size: 14px;
+  color: var(--fg-soft);
+}
+
+.radio-group {
+  display: flex;
+  gap: 24px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.radio-label input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.radio-label span {
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.radio-label input[type="radio"]:checked + span {
+  background: var(--blue);
+  color: var(--white);
+}
+
+/* ==========================================================
+   Calendar
+   ========================================================== */
+.cal-container {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+  user-select: none;
+}
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.cal-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  color: inherit;
+}
+
+.cal-nav button {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: inherit;
+}
+
+.cal-nav button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.cal-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  /* First row sizes to weekday headers, remaining rows split space equally */
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.7;
+  padding: 8px 0;
+  border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  text-transform: uppercase;
+}
+
+.cal-cell {
+  min-height: 36px;
+  padding: 4px;
+  border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+}
+
+.cal-cell.muted {
+  opacity: 0.45;
+  background-color: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.cal-day-num {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 500;
+}
+
+.cal-cell.today .cal-day-num {
+  background-color: #1a73e8;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==========================================================
+   Photo Viewer
+   ========================================================== */
+.ph-scroll {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.ph-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ph-item:hover {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.ph-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;       /* Forces uniform square thumbnails */
+  object-fit: cover;         /* Crops cleanly without stretching; use 'contain' to show full uncropped photo */
+  border-radius: 4px;
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
+  display: block;
+}
+
+.ph-item span {
+  width: 100%;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* Prevents long filenames from breaking row alignment */
+}
