@@ -175,7 +175,7 @@ const PROJECTS = {
                     "Curiosity, exploration and discovery are rewarded through meaningful micro interactions. Through these, additional perspectives, discrepancies, and historic quotes are uncovered, acknowledging how the narrative is shaped and perceived through alternative views.",
                   ],
                 },
-                { type: "video", src: "Timeline_video.mov", ratio: "16 / 10" },
+                { type: "video", src: "Timeline_video.mp4", ratio: "16 / 10" },
                 {
                   type: "images",
                   layout: "stack",

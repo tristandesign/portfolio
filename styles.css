@@ -28,6 +28,9 @@
   --scroll: #555;
   --shadow: rgba(0, 0, 0, 0.6);
   --wall: url("images/background.png") no-repeat center center / cover;
+  /* Top bar: the wallpaper shows through, lightly blurred, under a 20% tint. */
+  --bar-bg: rgba(0, 0, 0, 0.2);
+  --bar-blur: blur(4px);
   --dock-bg: rgba(10, 10, 10, 0.6);
   --dock-line: #2e2e2e;
   --icon-filter: none;
@@ -71,6 +74,8 @@
   --scroll: #bbb;
   --shadow: rgba(0, 0, 0, 0.18);
   --wall: linear-gradient(to top right, #d1d1d8e5, #f4f4f7 55%, #fff);
+  --bar-bg: var(--bg);
+  --bar-blur: none;
   --dock-bg: rgba(255, 255, 255, 0.6);
   --dock-line: #c8c8c8;
   --icon-filter: invert(1);
@@ -231,8 +236,10 @@ body {
   padding: env(safe-area-inset-top, 0) 22px 0 8px;
   font-size: 14px;
   color: var(--fg-soft);
-  background: var(--bg);
+  background: var(--bar-bg);
   border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: var(--bar-blur);
+  backdrop-filter: var(--bar-blur);
 }
 
 .mb-btn {
